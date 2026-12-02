@@ -108,7 +108,7 @@
     var roomForName = Math.max(120, window.innerHeight - 400);
     var byHeight = (100 * roomForName) / (lines * 90); // 行高 .9
 
-    var size = Math.max(26, Math.min(byWidth, byHeight, 340));
+    var size = Math.max(26, Math.min(byWidth, byHeight, 480));
 
     nameEl.style.setProperty('--name-size', size.toFixed(1) + 'px');
   }

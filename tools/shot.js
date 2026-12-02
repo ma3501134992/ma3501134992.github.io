@@ -127,6 +127,18 @@ const PROBE = `(() => {
     scrollW: document.documentElement.scrollWidth,
     lenis: !!window.__lenis,
     timeline: CSS.supports('animation-timeline: view()'),
+    heroName: (function () {
+      const h = document.querySelector('.hero__name');
+      if (!h) return null;
+      const sp = h.querySelector('.line-mask > span');
+      return {
+        fs: getComputedStyle(h).fontSize,
+        w: h.clientWidth,
+        lines: h.querySelectorAll('.line-mask').length,
+        spanW: sp ? Math.round(sp.getBoundingClientRect().width) : 0,
+        ih: innerHeight
+      };
+    })(),
     trackTransform: getComputedStyle(document.querySelector('.pin__track') || document.body).transform,
     projectsH: (document.getElementById('projects') || {}).offsetHeight || 0,
     overflow: overflow.slice(0, 5)

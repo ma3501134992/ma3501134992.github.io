@@ -10,13 +10,13 @@
 import os
 from PIL import Image, ImageDraw, ImageFont
 
-NAME = "Your Name"
-NAME_CN = "你的名字"
-INITIAL = "Y"          # 图标里的字母，一般取英文名首字母
+NAME = "Ma Ao"
+NAME_CN = "马 敖"
+INITIAL = "M"          # 图标里的字母，一般取英文名首字母
 SITE = "ma3501134992.github.io"
 LINES = [
-    ("硕士研究生 · 计算机科学与技术", 30, "#44474c"),
-    ("XX 大学 · 信息科学与技术学院", 26, "#7b8087"),
+    ("本科生 · 智能科学与技术 · 2024 级", 30, "#b7b3aa"),
+    ("湖南工商大学 · 前沿交叉与未来技术学院", 26, "#706d67"),
 ]
 
 BG = "#0a0a0b"
