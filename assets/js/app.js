@@ -198,7 +198,8 @@
     { el: document.getElementById('software'), n: '06' },
     { el: document.getElementById('honors'), n: '07' },
     { el: document.getElementById('service'), n: '08' },
-    { el: document.getElementById('contact'), n: '09' }
+    { el: document.getElementById('materials'), n: '09' },
+    { el: document.getElementById('contact'), n: '10' }
   ].filter(function (s) { return s.el; });
 
   if ('IntersectionObserver' in window) {
@@ -319,7 +320,37 @@
     });
   }
 
-  /* ─────────── 10. 启动 ─────────── */
+
+  /* ─────────── 10. 证明材料大图 ─────────── */
+
+  var lightbox = document.getElementById('lightbox');
+
+  if (lightbox && typeof lightbox.showModal === 'function') {
+    var lbImg = lightbox.querySelector('img');
+
+    document.addEventListener('click', function (e) {
+      var thumb = e.target.closest ? e.target.closest('.thumb') : null;
+      if (!thumb) return;
+      var src = thumb.getAttribute('data-img');
+      if (!src) return;
+      lbImg.src = src;
+      lbImg.alt = thumb.getAttribute('aria-label') || '';
+      lightbox.showModal();
+      if (lenis) lenis.stop();
+    });
+
+    lightbox.querySelector('.lightbox__close').addEventListener('click', function () {
+      lightbox.close();
+    });
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('close', function () {
+      lbImg.removeAttribute('src');
+      if (lenis) lenis.start();
+    });
+  }
+  /* ─────────── 11. 启动 ─────────── */
 
   function boot() {
     fitName();

@@ -1,0 +1,682 @@
+﻿[
+    {
+        "file":  "01.png",
+        "out":  "01.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "02.png",
+        "out":  "02.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "03.png",
+        "out":  "03.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "04.png",
+        "out":  "04.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "05.png",
+        "out":  "05.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "06.png",
+        "out":  "06.jpg",
+        "masked":  1
+    },
+    {
+        "file":  "07.png",
+        "out":  "07.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "08.png",
+        "out":  "08.jpg",
+        "masked":  1
+    },
+    {
+        "file":  "09.png",
+        "out":  "09.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "10.png",
+        "out":  "10.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "100.jpeg",
+        "out":  "100.jpg",
+        "masked":  2
+    },
+    {
+        "file":  "101.jpeg",
+        "out":  "101.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "102.jpeg",
+        "out":  "102.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "103.jpeg",
+        "out":  "103.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "104.jpeg",
+        "out":  "104.jpg",
+        "masked":  2
+    },
+    {
+        "file":  "105.jpeg",
+        "out":  "105.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "106.jpeg",
+        "out":  "106.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "107.png",
+        "out":  "107.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "108.png",
+        "out":  "108.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "109.jpeg",
+        "out":  "109.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "11.png",
+        "out":  "11.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "110.jpeg",
+        "out":  "110.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "111.jpeg",
+        "out":  "111.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "112.jpeg",
+        "out":  "112.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "113.jpeg",
+        "out":  "113.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "114.jpeg",
+        "out":  "114.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "115.jpeg",
+        "out":  "115.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "116.jpeg",
+        "out":  "116.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "117.jpeg",
+        "out":  "117.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "118.png",
+        "out":  "118.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "119.png",
+        "out":  "119.jpg",
+        "masked":  4
+    },
+    {
+        "file":  "12.png",
+        "out":  "12.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "120.png",
+        "out":  "120.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "121.jpeg",
+        "out":  "121.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "122.jpeg",
+        "out":  "122.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "123.jpeg",
+        "out":  "123.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "124.jpeg",
+        "out":  "124.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "125.jpeg",
+        "out":  "125.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "126.jpg",
+        "out":  "126.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "127.jpeg",
+        "out":  "127.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "128.png",
+        "out":  "128.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "129.jpeg",
+        "out":  "129.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "13.png",
+        "out":  "13.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "130.jpeg",
+        "out":  "130.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "131.png",
+        "out":  "131.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "132.png",
+        "out":  "132.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "133.png",
+        "out":  "133.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "134.png",
+        "out":  "134.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "135.png",
+        "out":  "135.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "136.png",
+        "out":  "136.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "14.png",
+        "out":  "14.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "15.png",
+        "out":  "15.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "16.png",
+        "out":  "16.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "17.png",
+        "out":  "17.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "18.png",
+        "out":  "18.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "19.png",
+        "out":  "19.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "20.png",
+        "out":  "20.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "21.png",
+        "out":  "21.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "22.png",
+        "out":  "22.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "23.png",
+        "out":  "23.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "24.png",
+        "out":  "24.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "25.png",
+        "out":  "25.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "26.png",
+        "out":  "26.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "27.png",
+        "out":  "27.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "28.png",
+        "out":  "28.jpg",
+        "masked":  2
+    },
+    {
+        "file":  "29.png",
+        "out":  "29.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "30.jpeg",
+        "out":  "30.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "31.png",
+        "out":  "31.jpg",
+        "masked":  2
+    },
+    {
+        "file":  "32.png",
+        "out":  "32.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "33.png",
+        "out":  "33.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "34.png",
+        "out":  "34.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "35.png",
+        "out":  "35.jpg",
+        "masked":  4
+    },
+    {
+        "file":  "36.png",
+        "out":  "36.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "37.png",
+        "out":  "37.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "38.png",
+        "out":  "38.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "39.png",
+        "out":  "39.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "40.png",
+        "out":  "40.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "41.jpeg",
+        "out":  "41.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "42.jpeg",
+        "out":  "42.jpg",
+        "masked":  2
+    },
+    {
+        "file":  "43.png",
+        "out":  "43.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "44.png",
+        "out":  "44.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "45.png",
+        "out":  "45.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "46.png",
+        "out":  "46.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "47.png",
+        "out":  "47.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "48.png",
+        "out":  "48.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "49.png",
+        "out":  "49.jpg",
+        "masked":  1
+    },
+    {
+        "file":  "50.png",
+        "out":  "50.jpg",
+        "masked":  2
+    },
+    {
+        "file":  "51.png",
+        "out":  "51.jpg",
+        "masked":  2
+    },
+    {
+        "file":  "52.png",
+        "out":  "52.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "53.png",
+        "out":  "53.jpg",
+        "masked":  1
+    },
+    {
+        "file":  "54.jpeg",
+        "out":  "54.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "55.jpeg",
+        "out":  "55.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "56.jpeg",
+        "out":  "56.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "57.jpeg",
+        "out":  "57.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "58.jpeg",
+        "out":  "58.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "59.jpeg",
+        "out":  "59.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "60.jpeg",
+        "out":  "60.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "61.jpeg",
+        "out":  "61.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "62.jpeg",
+        "out":  "62.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "63.jpeg",
+        "out":  "63.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "64.jpeg",
+        "out":  "64.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "65.jpeg",
+        "out":  "65.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "66.jpeg",
+        "out":  "66.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "67.jpeg",
+        "out":  "67.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "68.jpeg",
+        "out":  "68.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "69.jpeg",
+        "out":  "69.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "70.jpeg",
+        "out":  "70.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "71.png",
+        "out":  "71.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "72.jpeg",
+        "out":  "72.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "73.jpeg",
+        "out":  "73.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "74.png",
+        "out":  "74.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "75.png",
+        "out":  "75.jpg",
+        "masked":  3
+    },
+    {
+        "file":  "76.png",
+        "out":  "76.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "77.png",
+        "out":  "77.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "78.png",
+        "out":  "78.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "79.png",
+        "out":  "79.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "80.png",
+        "out":  "80.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "81.png",
+        "out":  "81.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "82.jpeg",
+        "out":  "82.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "83.jpeg",
+        "out":  "83.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "84.jpeg",
+        "out":  "84.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "85.png",
+        "out":  "85.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "86.png",
+        "out":  "86.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "87.png",
+        "out":  "87.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "88.jpeg",
+        "out":  "88.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "89.png",
+        "out":  "89.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "90.png",
+        "out":  "90.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "91.png",
+        "out":  "91.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "92.png",
+        "out":  "92.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "93.png",
+        "out":  "93.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "94.png",
+        "out":  "94.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "95.jpeg",
+        "out":  "95.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "96.jpeg",
+        "out":  "96.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "97.jpeg",
+        "out":  "97.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "98.jpeg",
+        "out":  "98.jpg",
+        "masked":  0
+    },
+    {
+        "file":  "99.jpeg",
+        "out":  "99.jpg",
+        "masked":  0
+    }
+]

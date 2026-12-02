@@ -102,6 +102,7 @@ const SCENARIOS = [
   { name: '07-software', ...DESKTOP, at: "document.getElementById('software').getBoundingClientRect().top + scrollY - 40" },
   { name: '08-honors', ...DESKTOP, at: "document.getElementById('honors').getBoundingClientRect().top + scrollY - 40" },
   { name: '09-service', ...DESKTOP, at: "document.getElementById('service').getBoundingClientRect().top + scrollY - 40" },
+  { name: '09b-materials', ...DESKTOP, at: "document.getElementById('materials').getBoundingClientRect().top + scrollY - 40" },
   { name: '10-footer', ...DESKTOP, at: 'document.body.scrollHeight' },
   { name: '11-m-hero', ...PHONE, at: '0' },
   { name: '12-m-software', ...PHONE, at: "document.getElementById('software').getBoundingClientRect().top + scrollY - 20" },
@@ -111,7 +112,7 @@ const SCENARIOS = [
     name: '15-detail-scrolled',
     ...DESKTOP,
     at: '0',
-    setup: "document.querySelector('[data-detail=\"patent\"]') || document.querySelector('[data-detail=\"proj-4\"]'); (document.querySelector('[data-detail=\"proj-4\"]')).click(); setTimeout(function(){var b=document.querySelector('.modal__body'); if(b) b.scrollTop = b.scrollHeight;}, 400);"
+    setup: "document.querySelector('[data-detail=\"patent\"]') || document.querySelector('[data-detail=\"proj-1\"]'); (document.querySelector('[data-detail=\"proj-1\"]')).click(); setTimeout(function(){var b=document.querySelector('.modal__body'); if(b) b.scrollTop = b.scrollHeight * 0.55;}, 500);"
   }
 ];
 
