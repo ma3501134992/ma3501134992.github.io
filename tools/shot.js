@@ -113,7 +113,7 @@ const SCENARIOS = [
     name: '15-detail-scrolled',
     ...DESKTOP,
     at: '0',
-    setup: "document.querySelector('[data-detail=\"patent\"]') || document.querySelector('[data-detail=\"proj-1\"]'); (document.querySelector('[data-detail=\"proj-1\"]')).click(); setTimeout(function(){var b=document.querySelector('.modal__body'); if(b) b.scrollTop = b.scrollHeight * 0.55;}, 500);"
+    setup: "document.querySelector('[data-detail=\"patent\"]') || document.querySelector('[data-detail=\"proj-1\"]'); (document.querySelector('[data-detail=\"proj-1\"]')).click(); setTimeout(function(){var b=document.querySelector('.modal__body'); if(b) b.scrollTop = b.scrollHeight;}, 500);"
   }
 ];
 

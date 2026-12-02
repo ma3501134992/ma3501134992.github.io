@@ -198,8 +198,7 @@
     { el: document.getElementById('software'), n: '06' },
     { el: document.getElementById('honors'), n: '07' },
     { el: document.getElementById('service'), n: '08' },
-    { el: document.getElementById('materials'), n: '09' },
-    { el: document.getElementById('contact'), n: '10' }
+    { el: document.getElementById('contact'), n: '09' }
   ].filter(function (s) { return s.el; });
 
   if ('IntersectionObserver' in window) {
@@ -347,7 +346,7 @@
     });
     lightbox.addEventListener('close', function () {
       lbImg.removeAttribute('src');
-      if (lenis) lenis.start();
+      if (lenis && !(dialog && dialog.open)) lenis.start();
     });
   }
   /* ─────────── 11. 启动 ─────────── */
