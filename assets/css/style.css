@@ -118,10 +118,10 @@ a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-o
   place-items: center;
   margin-bottom: 20px;
   background:
-    radial-gradient(circle at 32% 28%, #f3d9d1 0%, #dcc3b8 42%, #b98f81 100%);
-  color: #4c2a20;
+    radial-gradient(circle at 32% 28%, #f0d3c9 0%, #d2ae9f 44%, #a97e6f 100%);
+  color: #4a2519;
   font-family: var(--font-serif);
-  font-size: 2.1rem;
+  font-size: 2.5rem;
   line-height: 1;
   letter-spacing: -.02em;
   user-select: none;
