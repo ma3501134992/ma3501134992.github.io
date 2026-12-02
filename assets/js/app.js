@@ -194,8 +194,11 @@
     { el: document.getElementById('news'), n: '02' },
     { el: document.getElementById('publications'), n: '03' },
     { el: document.getElementById('projects'), n: '04' },
-    { el: document.getElementById('honors'), n: '05' },
-    { el: document.getElementById('contact'), n: '06' }
+    { el: document.getElementById('patents'), n: '05' },
+    { el: document.getElementById('software'), n: '06' },
+    { el: document.getElementById('honors'), n: '07' },
+    { el: document.getElementById('service'), n: '08' },
+    { el: document.getElementById('contact'), n: '09' }
   ].filter(function (s) { return s.el; });
 
   if ('IntersectionObserver' in window) {

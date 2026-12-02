@@ -20,7 +20,7 @@ const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, '.preview');
 // 每次换端口，避免上一次实例占着调试端口
-const PORT = 9400 + Math.floor(Math.random() * 400);
+const PORT = 8500 + Math.floor(Math.random() * 90); // 避开 Windows 排除段 9734-9833
 const HARD_TIMEOUT = 120000;
 const URL_ = process.env.BASE_URL || 'http://127.0.0.1:8765/index.html';
 
@@ -97,19 +97,22 @@ const SCENARIOS = [
   { name: '01-hero', ...DESKTOP, at: '0' },
   { name: '02-about', ...DESKTOP, at: "document.getElementById('about').getBoundingClientRect().top + scrollY - 40" },
   { name: '03-pubs', ...DESKTOP, at: "document.getElementById('publications').getBoundingClientRect().top + scrollY + 120" },
-  { name: '04-pubs-stack', ...DESKTOP, at: "document.getElementById('publications').getBoundingClientRect().top + scrollY + 900" },
+  { name: '05-projects', ...DESKTOP, at: "(function(){var s=document.getElementById('projects');var t=s.getBoundingClientRect().top+scrollY;return t+(s.offsetHeight-innerHeight)*0.5;})()" },
+  { name: '06-patents', ...DESKTOP, at: "document.getElementById('patents').getBoundingClientRect().top + scrollY - 40" },
+  { name: '07-software', ...DESKTOP, at: "document.getElementById('software').getBoundingClientRect().top + scrollY - 40" },
+  { name: '08-honors', ...DESKTOP, at: "document.getElementById('honors').getBoundingClientRect().top + scrollY - 40" },
+  { name: '09-service', ...DESKTOP, at: "document.getElementById('service').getBoundingClientRect().top + scrollY - 40" },
+  { name: '10-footer', ...DESKTOP, at: 'document.body.scrollHeight' },
+  { name: '11-m-hero', ...PHONE, at: '0' },
+  { name: '12-m-software', ...PHONE, at: "document.getElementById('software').getBoundingClientRect().top + scrollY - 20" },
+  { name: '13-reduced', ...DESKTOP, at: '0', reduced: true },
+  { name: '14-detail-pub', ...DESKTOP, at: '0', setup: "document.querySelector('[data-detail=\"pub-1\"]').click();" },
   {
-    name: '05-projects',
+    name: '15-detail-scrolled',
     ...DESKTOP,
-    at: "(function(){var s=document.getElementById('projects');var t=s.getBoundingClientRect().top+scrollY;return t+(s.offsetHeight-innerHeight)*0.5;})()"
-  },
-  { name: '06-footer', ...DESKTOP, at: 'document.body.scrollHeight' },
-  { name: '07-m-hero', ...PHONE, at: '0' },
-  { name: '08-m-pubs', ...PHONE, at: "document.getElementById('publications').getBoundingClientRect().top + scrollY + 80" },
-  { name: '09-m-projects', ...PHONE, at: "document.getElementById('projects').getBoundingClientRect().top + scrollY" },
-  { name: '10-reduced', ...DESKTOP, at: '0', reduced: true },
-  { name: '11-detail-pub', ...DESKTOP, at: '0', setup: "document.querySelector('[data-detail=\"pub-1\"]').click();" },
-  { name: '12-detail-patent', ...DESKTOP, at: '0', setup: "document.querySelector('[data-detail=\"proj-4\"]').click();" }
+    at: '0',
+    setup: "document.querySelector('[data-detail=\"patent\"]') || document.querySelector('[data-detail=\"proj-4\"]'); (document.querySelector('[data-detail=\"proj-4\"]')).click(); setTimeout(function(){var b=document.querySelector('.modal__body'); if(b) b.scrollTop = b.scrollHeight;}, 400);"
+  }
 ];
 
 const PROBE = `(() => {
