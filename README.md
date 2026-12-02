@@ -57,12 +57,17 @@ python -m http.server 8765
 
 ## 部署
 
-1. 新建**公开**仓库，名字必须是 `ma3501134992.github.io`
-2. `git remote add origin https://github.com/ma3501134992/ma3501134992.github.io.git`
-   `git push -u origin main`
-3. Settings → Pages → Source 选 **Deploy from a branch** → `main` / `/ (root)` → Save
+**已上线**：<https://ma3501134992.github.io> —— 仓库 `ma3501134992/ma3501134992.github.io`，Pages 走 `main` 分支根目录，`.nojekyll` 让 GitHub 跳过 Jekyll 直接发布。
 
-不需要 GitHub Actions，`.nojekyll` 会让 GitHub 跳过 Jekyll 直接发布。
+日常更新：
+
+```bash
+git add -A && git commit -m "更新内容" && git push
+```
+
+推送后约 1 分钟自动重新构建。
+
+首次搭建的完整步骤（已完成，留作记录）：新建公开仓库并命名为 `<用户名>.github.io` → `git remote add origin ...` → Settings → Pages → Deploy from a branch → `main` / `/ (root)` → Save。不需要 GitHub Actions。
 
 ## 内容维护
 
