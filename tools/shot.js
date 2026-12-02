@@ -97,6 +97,7 @@ const SCENARIOS = [
   { name: '01-hero', ...DESKTOP, at: '0' },
   { name: '02-about', ...DESKTOP, at: "document.getElementById('about').getBoundingClientRect().top + scrollY - 40" },
   { name: '03-pubs', ...DESKTOP, at: "document.getElementById('publications').getBoundingClientRect().top + scrollY + 120" },
+  { name: '03b-pubstack', ...DESKTOP, at: "document.getElementById('publications').getBoundingClientRect().top + scrollY + 1150" },
   { name: '05-projects', ...DESKTOP, at: "(function(){var s=document.getElementById('projects');var t=s.getBoundingClientRect().top+scrollY;return t+(s.offsetHeight-innerHeight)*0.5;})()" },
   { name: '06-patents', ...DESKTOP, at: "document.getElementById('patents').getBoundingClientRect().top + scrollY - 40" },
   { name: '07-software', ...DESKTOP, at: "document.getElementById('software').getBoundingClientRect().top + scrollY - 40" },
