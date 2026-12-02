@@ -69,6 +69,21 @@ git add -A && git commit -m "更新内容" && git push
 
 首次搭建的完整步骤（已完成，留作记录）：新建公开仓库并命名为 `<用户名>.github.io` → `git remote add origin ...` → Settings → Pages → Deploy from a branch → `main` / `/ (root)` → Save。不需要 GitHub Actions。
 
+## 详情弹层与证据图
+
+页面上 9 个条目可以点开看详情：3 篇论文、4 个代表性成果、2 项获奖。
+
+- 用原生 `<dialog>` + `showModal()`，自带焦点捕获与 Esc 关闭
+- 内容写在 `<template id="detail-xxx">` 里，点击时才注入 DOM，所以图片不会在首屏加载
+- 打开弹层时 `lenis.stop()` 冻结页面滚动，关闭时恢复并清空节点
+- 图层可点击，在新标签打开原图
+
+图片来自 `辅助申报材料 马敖-2424020022.docx`，从 docx 里按文档顺序抽原图，再用 Pillow 压到 1400 px 长边、JPEG q84，合计约 1.4 MB。
+
+**筛选原则**：只保留机构出具的正式文件（期刊首页、投稿系统、立项通知、平台截图、专利证书、软著证书、获奖证书）。**剔除**了全部「实践证明 / 志愿服务证明」——那类文件页脚印有身份证号，不能上公开网页。
+
+增删详情：在 `index.html` 里加一个 `<template id="detail-xxx">`，再给触发按钮加 `data-detail="xxx"`。图片放 `assets/img/evidence/`。
+
 ## 内容维护
 
 改 `index.html`，结构如下：

@@ -106,8 +106,10 @@ const SCENARIOS = [
   { name: '06-footer', ...DESKTOP, at: 'document.body.scrollHeight' },
   { name: '07-m-hero', ...PHONE, at: '0' },
   { name: '08-m-pubs', ...PHONE, at: "document.getElementById('publications').getBoundingClientRect().top + scrollY + 80" },
+  { name: '09-m-projects', ...PHONE, at: "document.getElementById('projects').getBoundingClientRect().top + scrollY" },
   { name: '10-reduced', ...DESKTOP, at: '0', reduced: true },
-  { name: '09-m-projects', ...PHONE, at: "document.getElementById('projects').getBoundingClientRect().top + scrollY" }
+  { name: '11-detail-pub', ...DESKTOP, at: '0', setup: "document.querySelector('[data-detail=\"pub-1\"]').click();" },
+  { name: '12-detail-patent', ...DESKTOP, at: '0', setup: "document.querySelector('[data-detail=\"proj-4\"]').click();" }
 ];
 
 const PROBE = `(() => {
@@ -139,6 +141,9 @@ const PROBE = `(() => {
         ih: innerHeight
       };
     })(),
+    detailBtn: !!document.querySelector('[data-detail]'),
+    dialogOpen: !!(document.getElementById('detail') && document.getElementById('detail').open),
+    dialogTitle: (document.querySelector('.modal__title') || {}).textContent || '',
     trackTransform: getComputedStyle(document.querySelector('.pin__track') || document.body).transform,
     projectsH: (document.getElementById('projects') || {}).offsetHeight || 0,
     overflow: overflow.slice(0, 5)
@@ -201,6 +206,16 @@ function killTree(pid) {
       await client.send('Page.navigate', { url: URL_ });
       await loaded;
       await sleep(900); // 等字体、进场动画、Lenis 初始化
+
+      if (sc.setup) {
+        const r = await client.send('Runtime.evaluate', {
+          expression: sc.setup, returnByValue: true
+        });
+        if (r.exceptionDetails) {
+          console.log('  setup 抛异常:', JSON.stringify(r.exceptionDetails).slice(0, 200));
+        }
+        await sleep(300);
+      }
 
       // 跳到目标滚动位置：Lenis 与原生同时设，避免互相拉扯
       const moved = await client.send('Runtime.evaluate', {

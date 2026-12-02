@@ -270,7 +270,53 @@
     requestAnimationFrame(tick);
   }
 
-  /* ─────────── 9. 启动 ─────────── */
+  /* ─────────── 9. 详情弹层 ─────────── */
+
+  var dialog = document.getElementById('detail');
+  var dialogBody = dialog ? dialog.querySelector('.modal__body') : null;
+
+  if (dialog && dialogBody && typeof dialog.showModal === 'function') {
+    var closeDialog = function () {
+      if (dialog.open) dialog.close();
+    };
+
+    document.addEventListener('click', function (e) {
+      var trigger = e.target.closest ? e.target.closest('[data-detail]') : null;
+      if (!trigger) return;
+
+      var tpl = document.getElementById('detail-' + trigger.getAttribute('data-detail'));
+      if (!tpl) return;
+
+      dialogBody.replaceChildren(tpl.content.cloneNode(true));
+      dialog.showModal();
+      dialogBody.scrollTop = 0;
+      if (lenis) lenis.stop(); // 弹层打开时冻结页面滚动
+
+      // 证书类图片点一下看原图，方便核对文字
+      dialogBody.querySelectorAll('.shot img').forEach(function (img) {
+        img.style.cursor = 'zoom-in';
+        img.title = '点击查看原图';
+        img.addEventListener('click', function () {
+          window.open(img.currentSrc || img.src, '_blank', 'noopener');
+        });
+      });
+    });
+
+    dialog.querySelector('.modal__close').addEventListener('click', closeDialog);
+
+    // 点在遮罩上（即 dialog 自身，而非面板内容）也关闭
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) closeDialog();
+    });
+
+    // 关闭后释放节点，图片随之卸载
+    dialog.addEventListener('close', function () {
+      dialogBody.replaceChildren();
+      if (lenis) lenis.start();
+    });
+  }
+
+  /* ─────────── 10. 启动 ─────────── */
 
   function boot() {
     fitName();
