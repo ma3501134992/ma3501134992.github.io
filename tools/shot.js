@@ -1,16 +1,17 @@
 /**
- * 用 Chrome DevTools Protocol 做真实设备模拟截图。
+ * 滚动序列截图：在指定滚动位置逐帧截取，验证滚动驱动动画。
  *
- * 为什么不用 --screenshot：headless 窗口宽度有 500px 下限，
- * 414/390 的移动端截图会被裁切，量出来的断点也是错的。
+ * 为什么不用 chrome --screenshot：
+ *   1) headless 窗口有 500px 宽度下限，移动端截图会被裁
+ *   2) 无法定位到具体滚动位置，看不到滚动动画的真实状态
  *
- * 用法（先本地起服务）：
+ * 用法（先起本地服务）：
  *   python -m http.server 8765
  *   node tools/shot.js
  */
 'use strict';
 
-const { spawn } = require('node:child_process');
+const { spawn, spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
@@ -18,7 +19,9 @@ const http = require('node:http');
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, '.preview');
-const PORT = 9333;
+// 每次换端口，避免上一次实例占着调试端口
+const PORT = 9400 + Math.floor(Math.random() * 400);
+const HARD_TIMEOUT = 120000;
 const URL_ = process.env.BASE_URL || 'http://127.0.0.1:8765/index.html';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -37,7 +40,7 @@ function getJSON(url) {
 
 async function waitFor(fn, label, tries = 80, gap = 200) {
   for (let i = 0; i < tries; i++) {
-    try { const v = await fn(); if (v) return v; } catch (e) { /* 还没起来 */ }
+    try { const v = await fn(); if (v) return v; } catch (e) { /* 继续等 */ }
     await sleep(gap);
   }
   throw new Error('等待超时: ' + label);
@@ -86,49 +89,70 @@ function connect(wsUrl) {
   };
 }
 
+/* 每个场景：视口尺寸 + 滚动目标（页面内求值的表达式） */
+const DESKTOP = { width: 1440, height: 900, mobile: false };
+const PHONE = { width: 390, height: 844, mobile: true };
+
 const SCENARIOS = [
-  { name: 'desktop-light', width: 1440, height: 900, mobile: false, scheme: 'light' },
-  { name: 'desktop-dark', width: 1440, height: 900, mobile: false, scheme: 'dark' },
-  { name: 'mobile-light', width: 390, height: 844, mobile: true, scheme: 'light' },
-  { name: 'mobile-dark', width: 390, height: 844, mobile: true, scheme: 'dark' },
+  { name: '01-hero', ...DESKTOP, at: '0' },
+  { name: '02-about', ...DESKTOP, at: "document.getElementById('about').getBoundingClientRect().top + scrollY - 40" },
+  { name: '03-pubs', ...DESKTOP, at: "document.getElementById('publications').getBoundingClientRect().top + scrollY + 120" },
+  { name: '04-pubs-stack', ...DESKTOP, at: "document.getElementById('publications').getBoundingClientRect().top + scrollY + 900" },
   {
-    name: 'desktop-bib',
-    width: 1440,
-    height: 900,
-    mobile: false,
-    scheme: 'light',
-    setup: "document.querySelectorAll('details.bib').forEach(function (d) { d.open = true; });"
-  }
+    name: '05-projects',
+    ...DESKTOP,
+    at: "(function(){var s=document.getElementById('projects');var t=s.getBoundingClientRect().top+scrollY;return t+(s.offsetHeight-innerHeight)*0.5;})()"
+  },
+  { name: '06-footer', ...DESKTOP, at: 'document.body.scrollHeight' },
+  { name: '07-m-hero', ...PHONE, at: '0' },
+  { name: '08-m-pubs', ...PHONE, at: "document.getElementById('publications').getBoundingClientRect().top + scrollY + 80" },
+  { name: '10-reduced', ...DESKTOP, at: '0', reduced: true },
+  { name: '09-m-projects', ...PHONE, at: "document.getElementById('projects').getBoundingClientRect().top + scrollY" }
 ];
 
-const MEASURE = `(() => {
-  const pick = (sel) => {
-    const e = document.querySelector(sel);
-    if (!e) return sel + ' :: MISSING';
+const PROBE = `(() => {
+  const q = (s) => { const e = document.querySelector(s); if (!e) return null;
     const r = e.getBoundingClientRect();
-    return sel + ' :: x=' + Math.round(r.x) + ' w=' + Math.round(r.width);
-  };
-  const sels = ['.layout', '.sidebar', '.avatar', '.profile', 'main', '.toc',
-                '.news', '.pub', '.cards', '.card', '.bib'];
+    return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; };
   const overflow = [];
   document.querySelectorAll('body *').forEach((e) => {
-    if (e.closest('details:not([open])')) return; // 折叠内容不计入溢出
+    if (e.closest('details:not([open])')) return;
     const r = e.getBoundingClientRect();
-    if (r.right > window.innerWidth + 1 && r.width > 0) {
-      overflow.push((e.className || e.tagName) + ' right=' + Math.round(r.right));
-    }
+    if (r.width > 0 && r.right > innerWidth + 1) overflow.push((e.className || e.tagName) + ' right=' + Math.round(r.right));
   });
   return JSON.stringify({
-    innerWidth: window.innerWidth,
-    scrollWidth: document.documentElement.scrollWidth,
-    height: document.documentElement.scrollHeight,
-    boxes: sels.map(pick),
-    overflow: overflow.slice(0, 6)
-  }, null, 2);
+    scrollY: Math.round(scrollY),
+    docH: document.body.scrollHeight,
+    innerW: innerWidth,
+    scrollW: document.documentElement.scrollWidth,
+    lenis: !!window.__lenis,
+    timeline: CSS.supports('animation-timeline: view()'),
+    trackTransform: getComputedStyle(document.querySelector('.pin__track') || document.body).transform,
+    projectsH: (document.getElementById('projects') || {}).offsetHeight || 0,
+    overflow: overflow.slice(0, 5)
+  });
 })()`;
+
+function killTree(pid) {
+  if (!pid) return;
+  try {
+    if (process.platform === 'win32') {
+      spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' });
+    } else {
+      process.kill(-pid, 'SIGKILL');
+    }
+  } catch (e) { /* 已经退出了 */ }
+}
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
+
+  // 兜底：无论卡在哪一步，都不让它无限挂着
+  const watchdog = setTimeout(() => {
+    console.error('超时退出（可能端口被占用或页面加载失败）');
+    process.exit(2);
+  }, HARD_TIMEOUT);
+  watchdog.unref();
 
   const chrome = spawn(CHROME, [
     '--headless=new',
@@ -140,7 +164,7 @@ const MEASURE = `(() => {
   ], { stdio: 'ignore' });
 
   let client;
-  const report = {};
+  const report = [];
 
   try {
     const target = await waitFor(async () => {
@@ -155,54 +179,53 @@ const MEASURE = `(() => {
 
     for (const sc of SCENARIOS) {
       await client.send('Emulation.setDeviceMetricsOverride', {
-        width: sc.width,
-        height: sc.height,
-        deviceScaleFactor: 1,
-        mobile: sc.mobile
+        width: sc.width, height: sc.height, deviceScaleFactor: 1, mobile: sc.mobile
       });
-      await client.send('Emulation.setEmulatedMedia', {
-        features: [{ name: 'prefers-color-scheme', value: sc.scheme }]
-      });
+      const media = [{ name: 'prefers-color-scheme', value: 'dark' }];
+      if (sc.reduced) media.push({ name: 'prefers-reduced-motion', value: 'reduce' });
+      await client.send('Emulation.setEmulatedMedia', { features: media });
 
       const loaded = client.once('Page.loadEventFired');
       await client.send('Page.navigate', { url: URL_ });
       await loaded;
-      await sleep(400); // 等字体与首帧
+      await sleep(900); // 等字体、进场动画、Lenis 初始化
 
-      if (sc.setup) {
-        await client.send('Runtime.evaluate', { expression: sc.setup });
-        await sleep(150);
-      }
-
-      const raw = await client.send('Runtime.evaluate', {
-        expression: MEASURE,
+      // 跳到目标滚动位置：Lenis 与原生同时设，避免互相拉扯
+      const moved = await client.send('Runtime.evaluate', {
+        expression: `(() => { const y = Math.round(${sc.at});
+          if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true });
+          window.scrollTo(0, y);
+          return y; })()`,
         returnByValue: true
       });
-      const m = JSON.parse(raw.result.value);
-      report[sc.name] = m;
+      await sleep(650); // 等滚动驱动动画与钉住位移结算
 
-      const shot = await client.send('Page.captureScreenshot', {
-        format: 'png',
-        captureBeyondViewport: true,
-        clip: { x: 0, y: 0, width: sc.width, height: m.height, scale: 1 }
-      });
+      const raw = await client.send('Runtime.evaluate', { expression: PROBE, returnByValue: true });
+      const info = JSON.parse(raw.result.value);
+      info.name = sc.name;
+      info.wanted = moved.result.value;
+      report.push(info);
+
+      const shot = await client.send('Page.captureScreenshot', { format: 'png' });
       fs.writeFileSync(path.join(OUT, sc.name + '.png'), Buffer.from(shot.data, 'base64'));
 
-      const flag = m.scrollWidth > m.innerWidth ? '  ⚠ 横向溢出' : '';
-      console.log(`${sc.name.padEnd(14)} ${sc.width}px  高 ${m.height}px${flag}`);
+      const warn = info.scrollW > info.innerW ? ' ⚠横向溢出' : '';
+      const drift = Math.abs(info.scrollY - info.wanted) > 3 ? ` ⚠滚动偏差 ${info.wanted}→${info.scrollY}` : '';
+      console.log(`${sc.name.padEnd(14)} y=${String(info.scrollY).padStart(5)}${warn}${drift}`);
     }
 
-    fs.writeFileSync(path.join(OUT, 'metrics.json'), JSON.stringify(report, null, 2));
-    console.log('\n测量结果写入 .preview/metrics.json');
-    for (const [name, m] of Object.entries(report)) {
-      if (m.overflow.length) {
-        console.log(`\n${name} 超出视口的元素：`);
-        m.overflow.forEach((o) => console.log('  · ' + o));
-      }
+    fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 2));
+
+    const first = report[0];
+    console.log(`\nLenis: ${first.lenis ? '已接管' : '未加载'} · 原生 scroll timeline: ${first.timeline ? '支持' : '不支持'}`);
+    const bad = report.filter((r) => r.overflow.length);
+    for (const r of bad) {
+      console.log(`\n${r.name} 溢出：`);
+      r.overflow.forEach((o) => console.log('  · ' + o));
     }
   } finally {
     if (client) client.close();
-    chrome.kill();
+    killTree(chrome.pid);
   }
 })().catch((e) => {
   console.error('失败:', e.message);

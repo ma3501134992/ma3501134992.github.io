@@ -19,12 +19,12 @@ LINES = [
     ("XX 大学 · 信息科学与技术学院", 26, "#7b8087"),
 ]
 
-BG = "#fcfbf8"
-INK = "#17181a"
-MUTED = "#7b8087"
-LINE = "#e5e1d8"
-ACCENT = "#a03a28"
-PAPER = "#fdfaf6"
+BG = "#0a0a0b"
+INK = "#f4f1ea"
+MUTED = "#706d67"
+LINE = "#26262a"
+ACCENT = "#d6553a"
+PAPER = "#0a0a0b"
 
 FONTS = r"C:\Windows\Fonts"
 SERIF_BOLD = os.path.join(FONTS, "georgiab.ttf")
